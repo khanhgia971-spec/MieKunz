@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #07080c;
+  --color-paper: #f7f8fb;
+  --color-milky: #f3f0ea;
+  --color-sky: #7ec8ff;
+  --color-pink: #ff8fb8;
+  --color-glass: rgb(247 248 251 / 0.08);
+  --color-line: rgb(247 248 251 / 0.14);
+  --color-muted: rgb(243 240 234 / 0.62);
+  --font-mie: "Quicksand", "Segoe UI", sans-serif;
+  --font-kunz: "Syne", "Segoe UI", sans-serif;
+  --font-sans: "Outfit", "Segoe UI", system-ui, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+}
+
+@layer base {
+  html, body, #root { min-height: 100%; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--color-ink);
+    color: var(--color-paper);
+    line-height: 1.5;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) { cursor: pointer; }
+  :focus-visible {
+    outline: 2px solid var(--color-sky);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--color-sky) 40%, transparent);
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: linear-gradient(180deg, rgb(247 248 251 / 0.1), rgb(247 248 251 / 0.04));
+    border: 1px solid var(--color-line);
+    box-shadow: 0 18px 50px rgb(0 0 0 / 0.28);
+    backdrop-filter: blur(22px);
+  }
+  .glass-soft {
+    background: rgb(247 248 251 / 0.05);
+    border: 1px solid var(--color-line);
+    backdrop-filter: blur(16px);
+  }
+  .logo-mie {
+    font-family: var(--font-mie);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+  }
+  .logo-kunz {
+    font-family: var(--font-kunz);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    background: linear-gradient(120deg, var(--color-sky), var(--color-pink));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

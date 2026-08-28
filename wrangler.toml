@@ -1,0 +1,24 @@
+name = "miekunz"
+main = "worker.js"
+compatibility_date = "2025-04-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[vars]
+MAX_FILE_SIZE = "8388608"
+CHUNK_SIZE = "524288"
+APP_NAME = "MieKunz"
+
+# D1 binding — replace database_id after: npx wrangler d1 create mie-kunz-db
+[[d1_databases]]
+binding = "DB1"
+database_name = "mie-kunz-db"
+database_id = "0cab3f91-eddc-44d1-8465-7876d12c4ffd"
+migrations_dir = "migrations"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+html_handling = "none"
+not_found_handling = "single-page-application"

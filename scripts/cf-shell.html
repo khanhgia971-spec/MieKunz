@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MieKunz</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Quicksand:wght@600;700&family=Syne:wght@700;800&display=swap" />
+  <style>
+    :root {
+      --ink: #07080c;
+      --paper: #f7f8fb;
+      --milky: #f3f0ea;
+      --sky: #7ec8ff;
+      --pink: #ff8fb8;
+      --muted: rgba(243, 240, 234, 0.62);
+      --line: rgba(247, 248, 251, 0.14);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: var(--ink); color: var(--paper); font-family: Outfit, "Segoe UI", system-ui, sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    .mie { font-family: Quicksand, "Segoe UI", sans-serif; font-weight: 700; letter-spacing: -0.04em; }
+    .kunz { font-family: Syne, "Segoe UI", sans-serif; font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(120deg, var(--sky), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .glow {
+      pointer-events: none; position: fixed; inset: 0;
+      background: radial-gradient(circle at 20% 0%, rgb(126 200 255 / 0.2), transparent 34%),
+                  radial-gradient(circle at 90% 10%, rgb(255 143 184 / 0.16), transparent 30%);
+    }
+    .wrap { position: relative; z-index: 1; min-height: 100dvh; }
+    .glass { background: linear-gradient(180deg, rgb(247 248 251 / 0.1), rgb(247 248 251 / 0.04)); border: 1px solid var(--line); box-shadow: 0 18px 50px rgb(0 0 0 / 0.28); backdrop-filter: blur(22px); }
+    .row { display: flex; align-items: center; gap: 10px; }
+    .btn { border: 0; border-radius: 999px; padding: 10px 18px; font-size: 14px; font-weight: 600; }
+    .btn-sky { background: var(--sky); color: var(--ink); }
+    .btn-paper { background: var(--paper); color: var(--ink); }
+    .btn-ghost { background: transparent; border: 1px solid var(--line); color: var(--paper); }
+    .field { width: 100%; margin-top: 6px; border-radius: 14px; border: 1px solid var(--line); background: rgb(7 8 12 / 0.5); padding: 10px 12px; }
+    .muted { color: var(--muted); }
+    .err { color: var(--pink); font-size: 14px; }
+    .hidden { display: none !important; }
+    header.top { display: flex; justify-content: space-between; align-items: center; max-width: 1080px; margin: 0 auto; padding: 22px 24px; }
+    .hero { max-width: 1080px; margin: 0 auto; padding: 48px 24px 80px; display: flex; gap: 40px; flex-wrap: wrap; align-items: center; }
+    .hero h1 { font-family: Syne, sans-serif; font-size: clamp(42px, 8vw, 72px); line-height: 1.05; margin: 12px 0; }
+    .card { border-radius: 32px; padding: 24px; width: min(100%, 360px); }
+    .auth { min-height: 100dvh; display: grid; place-items: center; padding: 24px; }
+    .auth-box { width: min(100%, 380px); border-radius: 28px; padding: 24px; }
+    .app { display: grid; grid-template-columns: 220px 1fr; gap: 24px; max-width: 1100px; margin: 0 auto; padding: 24px; }
+    .nav { border-radius: 22px; padding: 8px; position: sticky; top: 88px; }
+    .nav a { display: block; border-radius: 12px; padding: 10px 12px; font-size: 14px; color: var(--muted); }
+    .nav a.active, .nav a:hover { background: rgb(247 248 251 / 0.1); color: var(--sky); }
+    .panel { border-radius: 22px; padding: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+    .stat { border-radius: 18px; padding: 16px; }
+    .stat b { display: block; font-size: 22px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+    .bottom { display: none; }
+    @media (max-width: 800px) {
+      .app { grid-template-columns: 1fr; padding-bottom: 88px; }
+      .nav { display: none; }
+      .bottom { display: flex; position: fixed; inset: auto 0 0 0; background: rgb(7 8 12 / 0.9); border-top: 1px solid var(--line); padding: 8px; gap: 4px; z-index: 20; }
+      .bottom a { flex: 1; text-align: center; font-size: 11px; color: var(--muted); padding: 8px 4px; border-radius: 10px; }
+      .bottom a.active { color: var(--sky); background: rgb(247 248 251 / 0.08); }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow"></div>
+  <svg width="0" height="0" class="hidden" aria-hidden="true">
+    <symbol id="cat" viewBox="0 0 64 64">
+      <ellipse cx="32" cy="38" rx="18" ry="16" fill="#ffb3cc"/>
+      <path d="M16 28c-2-12 8-18 12-8" fill="#ff8fb8"/>
+      <path d="M48 28c2-12-8-18-12-8" fill="#ff8fb8"/>
+      <path d="M18 22c-1-8 6-12 9-4" fill="#ffd1e3"/>
+      <path d="M46 22c1-8-6-12-9-4" fill="#ffd1e3"/>
+      <circle cx="25" cy="36" r="2.2" fill="#07080c"/>
+      <circle cx="39" cy="36" r="2.2" fill="#07080c"/>
+      <circle cx="25.7" cy="35.4" r="0.7" fill="#f7f8fb"/>
+      <circle cx="39.7" cy="35.4" r="0.7" fill="#f7f8fb"/>
+      <path d="M32 39c2 2 4 2 6 0" stroke="#c45d80" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="32" cy="42.5" rx="2.2" ry="1.4" fill="#ff6b9d"/>
+    </symbol>
+  </svg>
+
+  <div id="view-landing" class="wrap">
+    <header class="top">
+      <div class="row">
+        <svg width="36" height="36"><use href="#cat"/></svg>
+        <span class="mie">Mie</span><span class="kunz">Kunz</span>
+      </div>
+      <div class="row">
+        <a class="btn btn-ghost" href="/login">Login</a>
+        <a class="btn btn-sky" href="/register">Get Started</a>
+      </div>
+    </header>
+    <section class="hero">
+      <div style="flex:1;min-width:260px">
+        <p class="muted" style="letter-spacing:.2em;text-transform:uppercase;font-size:13px">Repositories + Files + Temporary Sharing</p>
+        <h1>Store.<br/>Share.<br/>Organize.</h1>
+        <p class="muted" style="max-width:420px">MieKunz is a glass studio for files, git-style repositories, installable apps, and share codes that actually expire.</p>
+        <div class="row" style="margin-top:28px">
+          <a class="btn btn-paper" href="/register">Get Started</a>
+          <a class="btn btn-ghost" href="/login">Login</a>
+        </div>
+      </div>
+      <div class="glass card">
+        <svg width="72" height="72" style="float:right;margin-top:-28px"><use href="#cat"/></svg>
+        <p class="muted">Temporary share</p>
+        <p style="font-family:ui-monospace,monospace;font-size:28px;letter-spacing:.12em;margin:8px 0">K7mP…xQ2</p>
+        <p style="color:var(--sky)">Expires in 00:04:59</p>
+        <div style="margin-top:18px;height:110px;border-radius:18px;background:var(--milky)"></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="view-login" class="wrap auth hidden">
+    <form class="glass auth-box" id="form-login">
+      <div class="row" style="margin-bottom:16px">
+        <svg width="36" height="36"><use href="#cat"/></svg>
+        <span class="mie">Mie</span><span class="kunz">Kunz</span>
+      </div>
+      <h1 class="kunz" style="font-size:28px;margin:0 0 16px">Welcome back</h1>
+      <label class="muted" style="font-size:14px">Email<input class="field" name="email" type="email" required></label>
+      <label class="muted" style="font-size:14px;display:block;margin-top:12px">Password<input class="field" name="password" type="password" required></label>
+      <p class="err hidden" id="login-err"></p>
+      <button class="btn btn-sky" style="width:100%;margin-top:16px;border-radius:14px" type="submit">Login</button>
+      <p class="muted" style="margin-top:16px;font-size:14px">No account? <a href="/register" style="color:var(--sky)">Create account</a></p>
+    </form>
+  </div>
+
+  <div id="view-register" class="wrap auth hidden">
+    <form class="glass auth-box" id="form-register">
+      <div class="row" style="margin-bottom:16px">
+        <svg width="36" height="36"><use href="#cat"/></svg>
+        <span class="mie">Mie</span><span class="kunz">Kunz</span>
+      </div>
+      <h1 class="kunz" style="font-size:28px;margin:0 0 16px">Create your account</h1>
+      <label class="muted" style="font-size:14px">Username<input class="field" name="username" required minlength="3"></label>
+      <label class="muted" style="font-size:14px;display:block;margin-top:12px">Email<input class="field" name="email" type="email" required></label>
+      <label class="muted" style="font-size:14px;display:block;margin-top:12px">Password<input class="field" name="password" type="password" required minlength="8"></label>
+      <p class="err hidden" id="register-err"></p>
+      <button class="btn btn-sky" style="width:100%;margin-top:16px;border-radius:14px" type="submit">Create account</button>
+      <p class="muted" style="margin-top:16px;font-size:14px">Have an account? <a href="/login" style="color:var(--sky)">Login</a></p>
+    </form>
+  </div>
+
+  <div id="view-app" class="wrap hidden">
+    <header class="top" style="border-bottom:1px solid var(--line);background:rgb(7 8 12 / 0.7);backdrop-filter:blur(16px);position:sticky;top:0;z-index:10;max-width:none">
+      <a class="row" href="/app">
+        <svg width="32" height="32"><use href="#cat"/></svg>
+        <span class="mie">Mie</span><span class="kunz">Kunz</span>
+      </a>
+      <div class="row muted" style="font-size:14px">
+        <span id="who">signed in</span>
+        <button class="btn btn-ghost" id="btn-logout" type="button">Log out</button>
+      </div>
+    </header>
+    <div class="app">
+      <nav class="glass nav" id="side-nav"></nav>
+      <main>
+        <section data-panel="home" class="glass panel">
+          <h2 class="kunz" style="margin-top:0">Overview</h2>
+          <p class="muted">Your glass studio is ready. Upload files, open a repository, or mint a temporary share.</p>
+          <div class="grid" style="margin-top:16px">
+            <div class="glass-soft stat" style="border:1px solid var(--line)"><span class="muted">Repositories</span><b id="n-repos">0</b></div>
+            <div class="glass-soft stat" style="border:1px solid var(--line)"><span class="muted">Files</span><b id="n-files">0</b></div>
+            <div class="glass-soft stat" style="border:1px solid var(--line)"><span class="muted">Shares</span><b id="n-shares">0</b></div>
+          </div>
+        </section>
+        <section data-panel="repos" class="glass panel hidden">
+          <h2 class="kunz" style="margin-top:0">Repositories</h2>
+          <form id="form-repo" class="row" style="margin:12px 0;flex-wrap:wrap">
+            <input class="field" name="name" placeholder="repo-name" required style="margin:0;flex:1;min-width:160px">
+            <button class="btn btn-sky" type="submit">Create</button>
+          </form>
+          <div id="repo-list" class="muted">No repositories yet.</div>
+        </section>
+        <section data-panel="files" class="glass panel hidden">
+          <h2 class="kunz" style="margin-top:0">Files</h2>
+          <form id="form-file">
+            <input class="field" type="file" name="file" required>
+            <button class="btn btn-sky" style="margin-top:12px;border-radius:14px" type="submit">Upload</button>
+          </form>
+          <div id="file-list" class="muted" style="margin-top:16px">No files yet.</div>
+        </section>
+        <section data-panel="share" class="glass panel hidden">
+          <h2 class="kunz" style="margin-top:0">Share</h2>
+          <p class="muted">Create a temporary code. The server enforces expiry — not just the countdown.</p>
+          <form id="form-share" class="row" style="margin-top:12px;flex-wrap:wrap">
+            <select class="field" name="minutes" style="margin:0;width:160px">
+              <option value="5">5 minutes</option>
+              <option value="30">30 minutes</option>
+              <option value="60">1 hour</option>
+              <option value="1440">24 hours</option>
+            </select>
+            <button class="btn btn-sky" type="submit">Generate</button>
+          </form>
+          <p id="share-out" style="margin-top:16px;font-family:ui-monospace,monospace;font-size:22px;letter-spacing:.08em"></p>
+        </section>
+        <section data-panel="discover" class="glass panel hidden">
+          <h2 class="kunz" style="margin-top:0">Discover</h2>
+          <p class="muted">Public repositories and apps appear here once published.</p>
+        </section>
+        <section data-panel="builder" class="glass panel hidden">
+          <h2 class="kunz" style="margin-top:0">App Builder</h2>
+          <p class="muted">Upload a finished artifact (apk, ipa, exe, AppImage…). Native compilation only runs when a real builder is configured — we will not fake a progress bar.</p>
+        </section>
+        <section data-panel="admin" class="glass panel hidden">
+          <h2 class="kunz" style="margin-top:0">Admin</h2>
+          <p class="muted">User lock, ban, and delete. Timed locks auto-unlock when the countdown ends.</p>
+          <div id="admin-users" class="muted">Only the admin account can manage users.</div>
+        </section>
+      </main>
+    </div>
+    <nav class="bottom" id="bottom-nav"></nav>
+  </div>
+
+  <script>
+    const NAV = [
+      ["home", "/app", "Home"],
+      ["repos", "/app/repos", "Repositories"],
+      ["files", "/app/files", "Files"],
+      ["builder", "/app/builder", "App Builder"],
+      ["share", "/app/share", "Share"],
+      ["discover", "/app/discover", "Discover"],
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    const views = {
+      landing: $("view-landing"),
+      login: $("view-login"),
+      register: $("view-register"),
+      app: $("view-app"),
+    };
+
+    function path() { return location.pathname.replace(/\/+$/, "") || "/"; }
+
+    function show(name) {
+      Object.entries(views).forEach(([k, el]) => el.classList.toggle("hidden", k !== name));
+    }
+
+    function setNav(active) {
+      const html = NAV.map(([id, href, label]) =>
+        `<a href="${href}" class="${id === active ? "active" : ""}">${label}</a>`
+      ).join("");
+      $("side-nav").innerHTML = html;
+      $("bottom-nav").innerHTML = html;
+    }
+
+    async function api(url, opts) {
+      const res = await fetch(url, {
+        credentials: "include",
+        headers: { "content-type": "application/json", ...(opts && opts.headers) },
+        ...opts,
+      });
+      const text = await res.text();
+      let data = null;
+      try { data = text ? JSON.parse(text) : null; } catch { data = { raw: text }; }
+      return { ok: res.ok, status: res.status, data };
+    }
+
+    async function me() {
+      const r = await api("/api/cf/me");
+      return r.ok ? r.data : null;
+    }
+
+    async function route() {
+      const p = path();
+      const user = await me();
+      if (p.startsWith("/app")) {
+        if (!user || !user.user) { history.replaceState({}, "", "/login"); show("login"); return; }
+        show("app");
+        $("who").textContent = "@" + (user.user.username || user.user.email);
+        const panel = p === "/app" ? "home" : p.slice("/app/".length).split("/")[0] || "home";
+        document.querySelectorAll("[data-panel]").forEach((el) => {
+          el.classList.toggle("hidden", el.getAttribute("data-panel") !== panel);
+        });
+        setNav(panel);
+        if (user.stats) {
+          $("n-repos").textContent = user.stats.repos ?? 0;
+          $("n-files").textContent = user.stats.files ?? 0;
+          $("n-shares").textContent = user.stats.shares ?? 0;
+        }
+        return;
+      }
+      if (p === "/login") { show("login"); return; }
+      if (p === "/register") { show("register"); return; }
+      if (user && user.user) { history.replaceState({}, "", "/app"); return route(); }
+      show("landing");
+    }
+
+    document.body.addEventListener("click", (e) => {
+      const a = e.target.closest("a[href^='/']");
+      if (!a || a.target === "_blank") return;
+      e.preventDefault();
+      history.pushState({}, "", a.getAttribute("href"));
+      route();
+    });
+    window.addEventListener("popstate", route);
+
+    $("form-login").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const r = await api("/api/cf/login", { method: "POST", body: JSON.stringify(Object.fromEntries(fd)) });
+      const err = $("login-err");
+      if (!r.ok) { err.textContent = (r.data && r.data.error && r.data.error.message) || "Could not sign in."; err.classList.remove("hidden"); return; }
+      history.pushState({}, "", "/app");
+      route();
+    });
+
+    $("form-register").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const r = await api("/api/cf/register", { method: "POST", body: JSON.stringify(Object.fromEntries(fd)) });
+      const err = $("register-err");
+      if (!r.ok) { err.textContent = (r.data && r.data.error && r.data.error.message) || "Could not register."; err.classList.remove("hidden"); return; }
+      history.pushState({}, "", "/app");
+      route();
+    });
+
+    $("btn-logout").addEventListener("click", async () => {
+      await api("/api/cf/logout", { method: "POST", body: "{}" });
+      history.pushState({}, "", "/");
+      route();
+    });
+
+    $("form-repo").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const r = await api("/api/cf/repos", { method: "POST", body: JSON.stringify(Object.fromEntries(fd)) });
+      $("repo-list").textContent = r.ok ? "Created " + fd.get("name") : ((r.data && r.data.error && r.data.error.message) || "Could not create repo");
+      e.target.reset();
+      route();
+    });
+
+    $("form-file").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const file = e.target.file.files[0];
+      if (!file) return;
+      const buf = await file.arrayBuffer();
+      const b64 = btoa(String.fromCharCode(...new Uint8Array(buf).slice(0, Math.min(buf.byteLength, 900000))));
+      const r = await api("/api/cf/files", { method: "POST", body: JSON.stringify({ name: file.name, mime: file.type, size: file.size, data: b64 }) });
+      $("file-list").textContent = r.ok ? "Uploaded " + file.name : ((r.data && r.data.error && r.data.error.message) || "Upload failed");
+      route();
+    });
+
+    $("form-share").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const minutes = Number(new FormData(e.target).get("minutes") || 5);
+      const r = await api("/api/cf/share", { method: "POST", body: JSON.stringify({ minutes }) });
+      $("share-out").textContent = r.ok && r.data && r.data.token ? r.data.token : ((r.data && r.data.error && r.data.error.message) || "Could not create share");
+    });
+
+    route();
+  </script>
+</body>
+</html>
